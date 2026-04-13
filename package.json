@@ -1,0 +1,27 @@
+{
+  "name": "alphaextract-live",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c cyan,green \"npm run dev --workspace @alphaextract/web\" \"npm run dev:api\"",
+    "dev:api": "conda run -n alphaextract-live-api --cwd apps/api uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "check:deploy": "node infra/scripts/validate-vercel-services.mjs",
+    "lint:web": "npm run lint --workspace @alphaextract/web",
+    "lint:api": "conda run -n alphaextract-live-api --cwd apps/api ruff check app tests",
+    "test:web": "npm run test --workspace @alphaextract/web",
+    "test:api": "conda run -n alphaextract-live-api --cwd apps/api pytest",
+    "test:e2e": "playwright test",
+    "format:web": "npm run format --workspace @alphaextract/web",
+    "format:api": "conda run -n alphaextract-live-api --cwd apps/api ruff format app tests",
+    "check": "npm run lint:web && npm run lint:api && npm run test:web && npm run test:api",
+    "preflight:release": "npm run check:deploy && npm run lint:web && npm run lint:api && npm run test:web && npm run test:api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2"
+  }
+}

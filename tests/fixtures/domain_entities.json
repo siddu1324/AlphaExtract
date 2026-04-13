@@ -1,0 +1,283 @@
+{
+  "company": {
+    "company_id": "company_nvda",
+    "ticker": "nvda",
+    "name": "NVIDIA Corporation",
+    "sector": "Semiconductors",
+    "primary_exchange": "NASDAQ",
+    "fiscal_calendar": "JAN",
+    "watchlist_enabled": true
+  },
+  "source_items": [
+    {
+      "source_item_id": "source_q1_call",
+      "company_id": "company_nvda",
+      "source_type": "earnings_transcript",
+      "title": "NVIDIA FY2026 Q1 Earnings Call",
+      "published_at": "2026-02-26T21:00:00Z",
+      "quarter": "FY2026-Q1",
+      "source_label": "Management transcript",
+      "url": "https://example.com/nvda/fy2026-q1-call",
+      "external_id": "NVDA-FY2026Q1-CALL",
+      "narrative_side": "management",
+      "content": "Management highlighted sustained AI demand and supply constraints.",
+      "metadata": {
+        "speakers": [
+          "Chief Executive Officer",
+          "Chief Financial Officer"
+        ]
+      }
+    },
+    {
+      "source_item_id": "source_q1_10q",
+      "company_id": "company_nvda",
+      "source_type": "sec_filing",
+      "title": "NVIDIA FY2026 Q1 10-Q",
+      "published_at": "2026-02-27T01:00:00Z",
+      "quarter": "FY2026-Q1",
+      "source_label": "Official filing",
+      "url": "https://example.com/nvda/fy2026-q1-10q",
+      "external_id": "NVDA-FY2026Q1-10Q",
+      "narrative_side": "regulatory",
+      "content": "The filing reiterated data center strength while flagging supply concentration risk.",
+      "metadata": {
+        "filing_type": "10-Q"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_001",
+      "company_id": "company_nvda",
+      "source_item_id": "source_q1_call",
+      "quarter": "FY2026-Q1",
+      "topic": "AI demand",
+      "statement": "AI demand remains stronger than supply across hyperscale customers.",
+      "polarity": "positive",
+      "confidence_language": "assertive",
+      "importance_score": 0.92,
+      "specificity_score": 0.77,
+      "evidence": [
+        {
+          "evidence_id": "evidence_001",
+          "source_item_id": "source_q1_call",
+          "quote": "Demand continues to outstrip our ability to ship capacity.",
+          "speaker": "Chief Executive Officer",
+          "timestamp_ms": 812000,
+          "url": "https://example.com/nvda/fy2026-q1-call"
+        }
+      ],
+      "extracted_at": "2026-02-26T21:15:00Z"
+    },
+    {
+      "claim_id": "claim_002",
+      "company_id": "company_nvda",
+      "source_item_id": "source_q1_10q",
+      "quarter": "FY2026-Q1",
+      "topic": "Supply constraints",
+      "statement": "Advanced packaging constraints may continue to pressure lead times.",
+      "polarity": "negative",
+      "confidence_language": "qualified",
+      "importance_score": 0.83,
+      "specificity_score": 0.69,
+      "evidence": [
+        {
+          "evidence_id": "evidence_002",
+          "source_item_id": "source_q1_10q",
+          "quote": "Supply chain limitations could affect delivery schedules.",
+          "page": 28,
+          "url": "https://example.com/nvda/fy2026-q1-10q"
+        }
+      ],
+      "extracted_at": "2026-02-27T02:12:00Z"
+    }
+  ],
+  "topic_states": [
+    {
+      "company_id": "company_nvda",
+      "quarter": "FY2026-Q1",
+      "topic": "AI demand",
+      "mention_count": 18,
+      "sentiment_score": 0.36,
+      "management_confidence_score": 0.79,
+      "specificity_score": 0.63,
+      "omission_signal": false,
+      "drift_score": 0.71
+    },
+    {
+      "company_id": "company_nvda",
+      "quarter": "FY2026-Q1",
+      "topic": "Gross margin",
+      "mention_count": 7,
+      "sentiment_score": -0.08,
+      "management_confidence_score": 0.42,
+      "specificity_score": 0.51,
+      "omission_signal": false,
+      "drift_score": 0.22
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "contradiction_001",
+      "company_id": "company_nvda",
+      "topic": "Supply constraints",
+      "contradiction_type": "current_vs_filing",
+      "severity": "medium",
+      "current_claim_id": "claim_001",
+      "reference_claim_id": "claim_002",
+      "score": 0.64,
+      "rationale": "Management framed supply as easing while the filing still highlights material constraint risk.",
+      "evidence": [
+        {
+          "evidence_id": "evidence_003",
+          "source_item_id": "source_q1_call",
+          "quote": "Supply is improving quarter over quarter.",
+          "speaker": "Chief Financial Officer",
+          "timestamp_ms": 1264000,
+          "url": "https://example.com/nvda/fy2026-q1-call"
+        }
+      ]
+    }
+  ],
+  "tone_events": [
+    {
+      "tone_event_id": "tone_001",
+      "company_id": "company_nvda",
+      "source_item_id": "source_q1_call",
+      "signal_type": "confidence_mismatch",
+      "speaker": "Chief Financial Officer",
+      "start_ms": 1286000,
+      "end_ms": 1290400,
+      "confidence_score": 0.58,
+      "note": "Delivery became less stable when discussing gross margin normalization."
+    }
+  ],
+  "qa_hotspots": [
+    {
+      "hotspot_id": "hotspot_001",
+      "company_id": "company_nvda",
+      "source_item_id": "source_q1_call",
+      "topic": "Gross margin",
+      "hotspot_type": "repeated_concern",
+      "question_speaker": "Analyst",
+      "answer_speaker": "Chief Financial Officer",
+      "significance_score": 0.82,
+      "concern_count": 3,
+      "excerpt": "Three separate analysts pushed on whether mix and packaging costs would compress gross margin through the second half.",
+      "evidence": [
+        {
+          "evidence_id": "evidence_004",
+          "source_item_id": "source_q1_call",
+          "quote": "Can you help us understand how packaging costs move from here?",
+          "speaker": "Analyst",
+          "timestamp_ms": 1420000,
+          "url": "https://example.com/nvda/fy2026-q1-call"
+        }
+      ]
+    }
+  ],
+  "report": {
+    "report_id": "report_001",
+    "company_id": "company_nvda",
+    "report_type": "post_earnings",
+    "quarter": "FY2026-Q1",
+    "generated_at": "2026-02-27T04:10:00Z",
+    "executive_summary": "AI demand remained the dominant management narrative, but supply and gross margin pressure continued to attract analyst attention.",
+    "sections": [
+      {
+        "section_id": "executive-summary",
+        "title": "Executive Summary",
+        "body": "Management leaned into demand durability while preserving some caution around supply normalization.",
+        "evidence": []
+      },
+      {
+        "section_id": "what-changed",
+        "title": "What Changed This Quarter",
+        "body": "AI demand references increased and gross margin answers became less specific versus the prior quarter.",
+        "evidence": []
+      },
+      {
+        "section_id": "contradictions",
+        "title": "Contradiction Analysis",
+        "body": "The transcript suggested easing constraints while the filing continued to document material risk.",
+        "evidence": []
+      },
+      {
+        "section_id": "qa-hotspots",
+        "title": "Q&A Hotspots",
+        "body": "Analysts repeatedly pressed on gross margin durability and packaging capacity.",
+        "evidence": []
+      },
+      {
+        "section_id": "evidence-appendix",
+        "title": "Evidence Appendix",
+        "body": "Supporting excerpts and filing references for the quarter.",
+        "evidence": []
+      }
+    ],
+    "evidence_appendix": [
+      {
+        "evidence_id": "evidence_005",
+        "source_item_id": "source_q1_call",
+        "quote": "Demand continues to outstrip our ability to ship capacity.",
+        "speaker": "Chief Executive Officer",
+        "timestamp_ms": 812000,
+        "url": "https://example.com/nvda/fy2026-q1-call"
+      }
+    ]
+  },
+  "pre_earnings_report": {
+    "report_id": "report_pre_001",
+    "company_id": "company_nvda",
+    "report_type": "pre_earnings",
+    "quarter": "FY2026-Q2",
+    "generated_at": "2026-04-11T13:40:00Z",
+    "executive_summary": "Public demand expectations remain elevated, but gross margin durability and supply normalization are the most likely sources of analyst pressure into the quarter.",
+    "sections": [
+      {
+        "section_id": "executive-summary",
+        "title": "Executive Summary",
+        "body": "Pre-earnings positioning remains constructive on AI demand but mixed on margin confidence.",
+        "evidence": []
+      },
+      {
+        "section_id": "emerging-topics",
+        "title": "Emerging Topics",
+        "body": "AI demand durability, packaging availability, and gross margin normalization are leading topics.",
+        "evidence": []
+      },
+      {
+        "section_id": "likely-pressure-points",
+        "title": "Likely Analyst Pressure Points",
+        "body": "Margin sustainability and supply easing claims are likely to be challenged directly.",
+        "evidence": []
+      },
+      {
+        "section_id": "evidence-appendix",
+        "title": "Evidence Appendix",
+        "body": "Supporting transcript and filing excerpts informing the pre-earnings brief.",
+        "evidence": []
+      }
+    ],
+    "evidence_appendix": [
+      {
+        "evidence_id": "evidence_006",
+        "source_item_id": "source_q1_10q",
+        "quote": "Supply chain limitations could affect delivery schedules.",
+        "page": 28,
+        "url": "https://example.com/nvda/fy2026-q1-10q"
+      }
+    ]
+  },
+  "watchlist": [
+    {
+      "company_id": "company_nvda",
+      "monitoring_mode": "monitor",
+      "latest_narrative": "AI demand remains supply constrained while gross margin questions persist.",
+      "last_signal_at": "2026-04-11T16:10:00Z",
+      "alert_count": 4,
+      "drift_band": "shifting",
+      "is_pinned": true
+    }
+  ]
+}

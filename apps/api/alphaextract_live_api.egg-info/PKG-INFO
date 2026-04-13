@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: alphaextract-live-api
+Version: 0.1.0
+Summary: FastAPI backend for AlphaExtract Live
+Requires-Python: >=3.12
+Requires-Dist: fastapi<1.0.0,>=0.115.12
+Requires-Dist: pydantic-settings<3.0.0,>=2.8.1
+Requires-Dist: uvicorn[standard]<1.0.0,>=0.34.1
+Provides-Extra: dev
+Requires-Dist: httpx<1.0.0,>=0.28.1; extra == "dev"
+Requires-Dist: pytest<9.0.0,>=8.3.5; extra == "dev"
+Requires-Dist: ruff<1.0.0,>=0.11.5; extra == "dev"
+Provides-Extra: gemini
+Requires-Dist: google-cloud-aiplatform<2.0.0,>=1.70.0; extra == "gemini"
+Provides-Extra: neo4j
+Requires-Dist: neo4j<6.0.0,>=5.26.0; extra == "neo4j"

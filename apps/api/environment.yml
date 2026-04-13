@@ -1,0 +1,8 @@
+name: alphaextract-live-api
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip>=25.0
+  - pip:
+      - -e .[dev]

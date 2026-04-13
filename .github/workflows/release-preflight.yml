@@ -1,0 +1,33 @@
+name: Release Preflight
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  release-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Set up Conda environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: alphaextract-live-api
+          auto-activate-base: false
+          environment-file: apps/api/environment.yml
+
+      - name: Run release preflight
+        run: npm run preflight:release
